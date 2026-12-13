@@ -1,0 +1,19 @@
+﻿apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: payment-ingress-stable
+  annotations:
+    nginx.ingress.kubernetes.io/mirror-target: "http://svc-v2.default.svc.cluster.local/pay"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: payment.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: svc-v1
+                port:
+                  number: 80
